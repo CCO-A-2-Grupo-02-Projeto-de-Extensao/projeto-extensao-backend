@@ -5,6 +5,7 @@ import clube_tamoios.entity.Documento;
 import clube_tamoios.entity.Pessoa;
 import clube_tamoios.service.ArquivoUpload;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class DocumentoMapper {
 
@@ -27,7 +28,7 @@ public class DocumentoMapper {
     }
 
     public static List<DocumentoResponse> toResponse(List<Documento> entities) {
-        return entities.stream().map(DocumentoMapper::toResponse).toList();
+        return entities.stream().map(DocumentoMapper::toResponse).collect(Collectors.toList());
     }
 
     public static Documento toEntity(ArquivoUpload arquivo, Pessoa pessoa, String tipo) {

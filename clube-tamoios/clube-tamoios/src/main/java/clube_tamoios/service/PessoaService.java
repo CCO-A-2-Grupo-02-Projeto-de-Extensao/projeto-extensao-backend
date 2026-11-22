@@ -1,6 +1,9 @@
 package clube_tamoios.service;
 
+import clube_tamoios.config.CacheConfig;
 import clube_tamoios.dto.request.PessoaCadastroRequest;
+import clube_tamoios.dto.response.PaginaResponse;
+import clube_tamoios.dto.response.PessoaResponse;
 import clube_tamoios.dto.response.PessoasResumoResponse;
 import clube_tamoios.entity.Cargo;
 import clube_tamoios.entity.Classe;
@@ -9,6 +12,7 @@ import clube_tamoios.entity.Pessoa;
 import clube_tamoios.entity.Unidade;
 import clube_tamoios.exception.EntidadeNaoEncontradaException;
 import clube_tamoios.exception.RegraDeNegocioException;
+import clube_tamoios.mapper.PessoaMapper;
 import clube_tamoios.repository.CargoRepository;
 import clube_tamoios.repository.ClasseRepository;
 import clube_tamoios.repository.GeneroRepository;
@@ -25,7 +29,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
-import org.springframework.data.domain.Page;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -120,6 +125,7 @@ public class PessoaService {
         }
     }
 
+    @CacheEvict(cacheNames = CacheConfig.PESSOAS, allEntries = true)
     public Pessoa cadastrar(PessoaCadastroRequest request) {
         Pessoa pessoa = new Pessoa();
         pessoa.setAtivo(true);
@@ -183,16 +189,20 @@ public class PessoaService {
         RegrasUnidade.validarEntrada(pessoa, unidade, ocupacao);
     }
 
-    public List<Pessoa> listar() {
-        return pessoaRepository.findAll();
+    @Cacheable(cacheNames = CacheConfig.PESSOAS, key = "'lista'")
+    public List<PessoaResponse> listar() {
+        return PessoaMapper.toResponse(pessoaRepository.findAll());
     }
 
-    public Page<Pessoa> listarPaginado(String busca, Boolean ativo, String categoria,
+    @Cacheable(cacheNames = CacheConfig.PESSOAS, condition = "#busca == null || #busca.isBlank()")
+    public PaginaResponse<PessoaResponse> listarPaginado(String busca, Boolean ativo, String categoria,
             Integer idClasse, boolean semClasse, Pageable pageable) {
-        return pessoaRepository.findAll(
-                filtro(busca, ativo, categoria, idClasse, semClasse), pageable);
+        return PaginaResponse.de(pessoaRepository.findAll(
+                filtro(busca, ativo, categoria, idClasse, semClasse), pageable)
+                .map(PessoaMapper::toResponse));
     }
 
+    @Cacheable(cacheNames = CacheConfig.PESSOAS, key = "'resumo'")
     public PessoasResumoResponse resumir() {
         long total = pessoaRepository.count();
         long ativos = pessoaRepository.count(filtro(null, true, null, null, false));
@@ -243,13 +253,19 @@ public class PessoaService {
         };
     }
 
-    public Pessoa buscarPorId(Integer id) {
+    @Cacheable(CacheConfig.PESSOAS)
+    public PessoaResponse buscarPorId(Integer id) {
+        return PessoaMapper.toResponse(buscar(id));
+    }
+
+    private Pessoa buscar(Integer id) {
         return pessoaRepository.findById(id)
                 .orElseThrow(() -> new EntidadeNaoEncontradaException("Pessoa não encontrada: " + id));
     }
 
+    @CacheEvict(cacheNames = {CacheConfig.PESSOAS, CacheConfig.DOCUMENTOS}, allEntries = true)
     public Pessoa atualizar(Integer id, PessoaCadastroRequest request) {
-        Pessoa pessoa = buscarPorId(id);
+        Pessoa pessoa = buscar(id);
         aplicarCampos(pessoa, request);
         return pessoaRepository.save(pessoa);
     }
@@ -259,8 +275,9 @@ public class PessoaService {
     // Vincular/desvincular sem passar pelo PessoaCadastroRequest inteiro: a tela
     // de classe só mexe nesse campo, e exigir o formulário completo faria a
     // remoção depender de dados que a tela não tem em mãos.
+    @CacheEvict(cacheNames = CacheConfig.PESSOAS, allEntries = true)
     public Pessoa definirClasse(Integer idPessoa, Integer idClasse) {
-        Pessoa pessoa = buscarPorId(idPessoa);
+        Pessoa pessoa = buscar(idPessoa);
 
         if (idClasse == null) {
             pessoa.setClasse(null);
@@ -273,8 +290,9 @@ public class PessoaService {
         return pessoaRepository.save(pessoa);
     }
 
+    @CacheEvict(cacheNames = CacheConfig.PESSOAS, allEntries = true)
     public Pessoa definirUnidade(Integer idPessoa, Integer idUnidade) {
-        Pessoa pessoa = buscarPorId(idPessoa);
+        Pessoa pessoa = buscar(idPessoa);
 
         if (idUnidade == null) {
             pessoa.setUnidade(null);
@@ -289,8 +307,9 @@ public class PessoaService {
         return pessoaRepository.save(pessoa);
     }
 
+    @CacheEvict(cacheNames = CacheConfig.PESSOAS, allEntries = true)
     public Pessoa registrarConsentimento(Integer id, String nomeResponsavel) {
-        Pessoa pessoa = buscarPorId(id);
+        Pessoa pessoa = buscar(id);
         String nome = Stream.of(pessoa.getNomeResponsavel1(), pessoa.getNomeResponsavel2())
                 .filter(Objects::nonNull)
                 .map(String::trim)
@@ -305,8 +324,9 @@ public class PessoaService {
         return pessoaRepository.save(pessoa);
     }
 
+    @CacheEvict(cacheNames = CacheConfig.PESSOAS, allEntries = true)
     public Pessoa revogarConsentimento(Integer id) {
-        Pessoa pessoa = buscarPorId(id);
+        Pessoa pessoa = buscar(id);
         pessoa.setConsentimentoResponsavel(null);
         pessoa.setConsentimentoEm(null);
         pessoa.setConsentimentoVersao(null);
@@ -314,8 +334,9 @@ public class PessoaService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = CacheConfig.PESSOAS, allEntries = true)
     public void desativar(Integer id) {
-        Pessoa pessoa = buscarPorId(id);
+        Pessoa pessoa = buscar(id);
         pessoa.setAtivo(false);
         pessoaRepository.save(pessoa);
 
@@ -326,8 +347,9 @@ public class PessoaService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = CacheConfig.PESSOAS, allEntries = true)
     public void reativar(Integer id) {
-        Pessoa pessoa = buscarPorId(id);
+        Pessoa pessoa = buscar(id);
         pessoa.setAtivo(true);
         pessoaRepository.save(pessoa);
 

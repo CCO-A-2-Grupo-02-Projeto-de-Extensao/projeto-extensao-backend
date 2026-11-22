@@ -6,6 +6,7 @@ import clube_tamoios.dto.response.DocumentoResponse;
 import clube_tamoios.entity.Documento;
 import clube_tamoios.mapper.DocumentoMapper;
 import clube_tamoios.producer.AvisoProducer;
+import clube_tamoios.service.ArquivoDocumento;
 import clube_tamoios.service.ArquivoUpload;
 import clube_tamoios.service.DocumentoService;
 import clube_tamoios.service.UsuarioService;
@@ -76,8 +77,7 @@ public class DocumentoController {
     @GetMapping("/pessoa/{idPessoa}")
     @Operation(summary = "Listar documentos de uma pessoa")
     public ResponseEntity<List<DocumentoResponse>> listarPorPessoa(@PathVariable Integer idPessoa) {
-        List<Documento> docs = documentoService.listarPorPessoa(idPessoa);
-        return ResponseEntity.ok(DocumentoMapper.toResponse(docs));
+        return ResponseEntity.ok(documentoService.listarMetadadosPorPessoa(idPessoa));
     }
 
     @GetMapping("/{id}")
@@ -89,33 +89,31 @@ public class DocumentoController {
     @GetMapping("/{id}/download")
     @Operation(summary = "Baixar arquivo do documento")
     public ResponseEntity<byte[]> download(@PathVariable Integer id) {
-        Documento doc = documentoService.buscarPorId(id);
-        byte[] dados = documentoService.obterDados(id);
+        ArquivoDocumento arquivo = documentoService.obterArquivo(id);
 
         HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.parseMediaType(doc.getMimeType()));
-        headers.setContentLength(doc.getTamanho());
+        headers.setContentType(MediaType.parseMediaType(arquivo.mimeType()));
+        headers.setContentLength(arquivo.conteudo().length);
         headers.setContentDisposition(ContentDisposition.attachment()
-                .filename(doc.getNomeOriginal())
+                .filename(arquivo.nomeOriginal())
                 .build());
 
-        return ResponseEntity.ok().headers(headers).body(dados);
+        return ResponseEntity.ok().headers(headers).body(arquivo.conteudo());
     }
 
     @GetMapping("/{id}/visualizar")
     @Operation(summary = "Visualizar arquivo do documento no navegador")
     public ResponseEntity<byte[]> visualizar(@PathVariable Integer id) {
-        Documento doc = documentoService.buscarPorId(id);
-        byte[] dados = documentoService.obterDados(id);
+        ArquivoDocumento arquivo = documentoService.obterArquivo(id);
 
         HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.parseMediaType(doc.getMimeType()));
-        headers.setContentLength(doc.getTamanho());
+        headers.setContentType(MediaType.parseMediaType(arquivo.mimeType()));
+        headers.setContentLength(arquivo.conteudo().length);
         headers.setContentDisposition(ContentDisposition.inline()
-                .filename(doc.getNomeOriginal())
+                .filename(arquivo.nomeOriginal())
                 .build());
 
-        return ResponseEntity.ok().headers(headers).body(dados);
+        return ResponseEntity.ok().headers(headers).body(arquivo.conteudo());
     }
 
     @PatchMapping("/{id}/enquadramento")
@@ -175,7 +173,7 @@ public class DocumentoController {
         };
     }
 
-    private static ArquivoUpload paraUpload(MultipartFile arquivo) {
+    static ArquivoUpload paraUpload(MultipartFile arquivo) {
         try {
             return new ArquivoUpload(arquivo.getBytes(),
                     arquivo.getOriginalFilename(),

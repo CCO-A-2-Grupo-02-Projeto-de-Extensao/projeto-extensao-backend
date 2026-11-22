@@ -28,6 +28,9 @@ public class Especialidade {
     @Column(length = 500)
     private String imagem;
 
+    @Column(name = "Documento_idInsignia")
+    private Integer idInsignia;
+
     public Especialidade() {}
 
     public Integer getIdEspecialidade() { return idEspecialidade; }
@@ -44,4 +47,7 @@ public class Especialidade {
 
     public String getImagem() { return imagem; }
     public void setImagem(String imagem) { this.imagem = imagem; }
+
+    public Integer getIdInsignia() { return idInsignia; }
+    public void setIdInsignia(Integer idInsignia) { this.idInsignia = idInsignia; }
 }

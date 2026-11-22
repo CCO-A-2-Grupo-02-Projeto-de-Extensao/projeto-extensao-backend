@@ -15,7 +15,8 @@ CREATE TABLE IF NOT EXISTS Especialidade (
     categoria VARCHAR(60),
     descricao TEXT,
     -- Caminho ou URL da insígnia; nulo enquanto não for cadastrada.
-    imagem VARCHAR(500)
+    imagem VARCHAR(500),
+    Documento_idInsignia INT
 );
 
 CREATE TABLE IF NOT EXISTS Cargo (
@@ -136,7 +137,7 @@ CREATE TABLE IF NOT EXISTS Ocorrencia (
 
 CREATE TABLE IF NOT EXISTS Documento (
     idDocumento INT AUTO_INCREMENT PRIMARY KEY,
-    Pessoa_idPessoa INT NOT NULL,
+    Pessoa_idPessoa INT,
     tipo VARCHAR(45),
     nomeOriginal VARCHAR(255) NOT NULL,
     nomeGerado VARCHAR(255) UNIQUE,

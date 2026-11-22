@@ -3,10 +3,13 @@ package clube_tamoios.controller;
 import clube_tamoios.config.SecurityConfig;
 import clube_tamoios.entity.Documento;
 import clube_tamoios.entity.Pessoa;
+import clube_tamoios.mapper.DocumentoMapper;
 import clube_tamoios.producer.AvisoProducer;
 import clube_tamoios.security.JwtTokenService;
+import clube_tamoios.service.ArquivoDocumento;
 import clube_tamoios.service.TokenService;
 import clube_tamoios.service.DocumentoService;
+import clube_tamoios.service.UsuarioService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,6 +51,9 @@ class DocumentoControllerTest {
 
     @MockBean
     private AvisoProducer avisoProducer;
+
+    @MockBean
+    private UsuarioService usuarioService;
 
     private String token;
     private Documento documento;
@@ -103,7 +109,8 @@ class DocumentoControllerTest {
 
     @Test
     void listarPorPessoa_deveRetornar200_comListaDeDocumentos() throws Exception {
-        when(documentoService.listarPorPessoa(1)).thenReturn(List.of(documento));
+        when(documentoService.listarMetadadosPorPessoa(1))
+                .thenReturn(List.of(DocumentoMapper.toResponse(documento)));
 
         mockMvc.perform(get("/documentos/pessoa/1")
                         .header("Authorization", "Bearer " + token))
@@ -115,7 +122,7 @@ class DocumentoControllerTest {
 
     @Test
     void listarPorPessoa_deveRetornar200_comListaVazia() throws Exception {
-        when(documentoService.listarPorPessoa(99)).thenReturn(List.of());
+        when(documentoService.listarMetadadosPorPessoa(99)).thenReturn(List.of());
 
         mockMvc.perform(get("/documentos/pessoa/99")
                         .header("Authorization", "Bearer " + token))
@@ -137,8 +144,8 @@ class DocumentoControllerTest {
     @Test
     void download_deveRetornarBytesComHeaderAttachment() throws Exception {
         byte[] conteudo = "conteudo do pdf".getBytes();
-        when(documentoService.buscarPorId(1)).thenReturn(documento);
-        when(documentoService.obterDados(1)).thenReturn(conteudo);
+        when(documentoService.obterArquivo(1)).thenReturn(
+                new ArquivoDocumento(null, "laudo.pdf", "application/pdf", conteudo));
 
         mockMvc.perform(get("/documentos/1/download")
                         .header("Authorization", "Bearer " + token))
@@ -151,8 +158,8 @@ class DocumentoControllerTest {
     @Test
     void visualizar_deveRetornarBytesComHeaderInline() throws Exception {
         byte[] conteudo = "conteudo do pdf".getBytes();
-        when(documentoService.buscarPorId(1)).thenReturn(documento);
-        when(documentoService.obterDados(1)).thenReturn(conteudo);
+        when(documentoService.obterArquivo(1)).thenReturn(
+                new ArquivoDocumento(null, "laudo.pdf", "application/pdf", conteudo));
 
         mockMvc.perform(get("/documentos/1/visualizar")
                         .header("Authorization", "Bearer " + token))

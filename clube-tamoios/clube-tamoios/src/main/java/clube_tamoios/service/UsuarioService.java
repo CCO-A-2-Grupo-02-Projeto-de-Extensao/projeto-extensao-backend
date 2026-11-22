@@ -1,6 +1,8 @@
 package clube_tamoios.service;
 
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
+import clube_tamoios.config.CacheConfig;
 import clube_tamoios.dto.request.LoginRequest;
 import clube_tamoios.dto.request.UsuarioAtualizacaoRequest;
 import clube_tamoios.dto.request.UsuarioCadastroRequest;
@@ -41,6 +43,7 @@ public class UsuarioService {
         this.tokenService = tokenService;
     }
 
+    @CacheEvict(cacheNames = CacheConfig.PESSOAS, allEntries = true)
     public UsuarioResponse cadastrar(UsuarioCadastroRequest request) {
         if (usuarioRepository.existsByEmail(request.getEmail())) {
             throw new RegraDeNegocioException("Já existe um usuário cadastrado com o e-mail: " + request.getEmail());

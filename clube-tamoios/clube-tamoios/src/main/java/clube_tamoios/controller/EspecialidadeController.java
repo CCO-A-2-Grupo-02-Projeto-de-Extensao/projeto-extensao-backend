@@ -13,10 +13,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/especialidades")
@@ -33,7 +35,7 @@ public class EspecialidadeController {
     @GetMapping
     @Operation(summary = "Listar todas as especialidades")
     public ResponseEntity<List<EspecialidadeResponse>> listar() {
-        return ResponseEntity.ok(EspecialidadeMapper.toResponse(service.listar()));
+        return ResponseEntity.ok(service.listar());
     }
 
     @GetMapping("/pagina")
@@ -42,14 +44,13 @@ public class EspecialidadeController {
             @RequestParam(required = false) String busca,
             @RequestParam(required = false) String categoria,
             @PageableDefault(size = 10, sort = "nome", direction = Sort.Direction.ASC) Pageable pageable) {
-        return ResponseEntity.ok(PaginaResponse.de(
-                service.listarPaginado(busca, categoria, pageable).map(EspecialidadeMapper::toResponse)));
+        return ResponseEntity.ok(service.listarPaginado(busca, categoria, pageable));
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Buscar especialidade por ID")
     public ResponseEntity<EspecialidadeResponse> buscarPorId(@PathVariable Integer id) {
-        return ResponseEntity.ok(EspecialidadeMapper.toResponse(service.buscarPorId(id)));
+        return ResponseEntity.ok(service.buscarPorId(id));
     }
 
     @PostMapping
@@ -64,6 +65,13 @@ public class EspecialidadeController {
     public ResponseEntity<EspecialidadeResponse> atualizar(@PathVariable Integer id,
                                                            @RequestBody @Valid EspecialidadeRequest request) {
         return ResponseEntity.ok(EspecialidadeMapper.toResponse(service.atualizar(id, request)));
+    }
+
+    @PostMapping(value = "/{id}/insignia", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Operation(summary = "Enviar ou trocar a imagem da insígnia")
+    public ResponseEntity<EspecialidadeResponse> enviarInsignia(@PathVariable Integer id,
+                                                                @RequestParam("arquivo") MultipartFile arquivo) {
+        return ResponseEntity.ok(service.enviarInsignia(id, DocumentoController.paraUpload(arquivo)));
     }
 
     @DeleteMapping("/{id}")

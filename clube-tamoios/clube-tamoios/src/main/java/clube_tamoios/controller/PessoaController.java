@@ -52,7 +52,7 @@ public class PessoaController {
     @GetMapping
     @Operation(summary = "Listar todas as pessoas (ativas e inativas)")
     public ResponseEntity<List<PessoaResponse>> listar() {
-        return ResponseEntity.ok(PessoaMapper.toResponse(service.listar()));
+        return ResponseEntity.ok(service.listar());
     }
 
     @GetMapping("/pagina")
@@ -64,9 +64,8 @@ public class PessoaController {
             @RequestParam(required = false) Integer idClasse,
             @RequestParam(defaultValue = "false") boolean semClasse,
             @PageableDefault(size = 10, sort = "nome", direction = Sort.Direction.ASC) Pageable pageable) {
-        return ResponseEntity.ok(PaginaResponse.de(
-                service.listarPaginado(busca, ativo, categoria, idClasse, semClasse, pageable)
-                        .map(PessoaMapper::toResponse)));
+        return ResponseEntity.ok(
+                service.listarPaginado(busca, ativo, categoria, idClasse, semClasse, pageable));
     }
 
     @GetMapping("/resumo")
@@ -78,7 +77,7 @@ public class PessoaController {
     @GetMapping("/{id}")
     @Operation(summary = "Buscar pessoa por ID")
     public ResponseEntity<PessoaResponse> buscarPorId(@PathVariable Integer id) {
-        return ResponseEntity.ok(PessoaMapper.toResponse(service.buscarPorId(id)));
+        return ResponseEntity.ok(service.buscarPorId(id));
     }
 
     @PutMapping("/{id}")

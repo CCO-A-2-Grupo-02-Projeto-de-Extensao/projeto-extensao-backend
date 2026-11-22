@@ -27,7 +27,7 @@ public class DocumentoBancoServiceImpl implements DocumentoService {
 
     @Override
     public Documento salvar(ArquivoUpload arquivo, Integer idPessoa, String tipo) {
-        Pessoa pessoa = pessoaRepository.findById(idPessoa)
+        Pessoa pessoa = idPessoa == null ? null : pessoaRepository.findById(idPessoa)
                 .orElseThrow(() -> new EntidadeNaoEncontradaException("Pessoa não encontrada: " + idPessoa));
         Documento doc = DocumentoMapper.toEntity(arquivo, pessoa, tipo);
         return documentoRepository.save(doc);

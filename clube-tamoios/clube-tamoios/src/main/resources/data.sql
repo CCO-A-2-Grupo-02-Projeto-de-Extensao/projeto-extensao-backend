@@ -1,3 +1,5 @@
+ALTER TABLE Documento MODIFY Pessoa_idPessoa INT NULL;
+
 -- Genero
 INSERT IGNORE INTO Genero (idGenero, nome) VALUES (1, 'Masculino'), (2, 'Feminino');
 

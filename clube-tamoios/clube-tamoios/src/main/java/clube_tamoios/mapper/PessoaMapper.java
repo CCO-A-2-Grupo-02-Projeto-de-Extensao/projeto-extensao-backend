@@ -4,6 +4,7 @@ import clube_tamoios.dto.response.PessoaResponse;
 import clube_tamoios.entity.Cargo;
 import clube_tamoios.entity.Pessoa;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class PessoaMapper {
 
@@ -53,6 +54,6 @@ public class PessoaMapper {
     }
 
     public static List<PessoaResponse> toResponse(List<Pessoa> entities) {
-        return entities.stream().map(PessoaMapper::toResponse).toList();
+        return entities.stream().map(PessoaMapper::toResponse).collect(Collectors.toList());
     }
 }

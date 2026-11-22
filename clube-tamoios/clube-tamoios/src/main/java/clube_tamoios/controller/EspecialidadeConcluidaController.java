@@ -49,7 +49,7 @@ public class EspecialidadeConcluidaController {
     @GetMapping("/pessoa/{idPessoa}")
     @Operation(summary = "Listar especialidades concluídas por uma pessoa")
     public ResponseEntity<List<EspecialidadeConcluidaResponse>> listarPorPessoa(@PathVariable Integer idPessoa) {
-        return ResponseEntity.ok(EspecialidadeConcluidaMapper.toResponse(service.listarPorPessoa(idPessoa)));
+        return ResponseEntity.ok(service.listarPorPessoa(idPessoa));
     }
 
     @DeleteMapping("/{id}")

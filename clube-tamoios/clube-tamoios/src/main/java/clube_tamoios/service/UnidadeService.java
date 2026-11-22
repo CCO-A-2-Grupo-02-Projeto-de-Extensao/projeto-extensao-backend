@@ -1,5 +1,6 @@
 package clube_tamoios.service;
 
+import clube_tamoios.config.CacheConfig;
 import clube_tamoios.dto.request.UnidadeRequest;
 import clube_tamoios.dto.response.UnidadeDetalheResponse;
 import clube_tamoios.entity.Genero;
@@ -10,6 +11,7 @@ import clube_tamoios.repository.GeneroRepository;
 import clube_tamoios.repository.PessoaRepository;
 import clube_tamoios.repository.TurmaRepository;
 import clube_tamoios.repository.UnidadeRepository;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -56,6 +58,7 @@ public class UnidadeService {
         return unidadeRepository.save(unidade);
     }
 
+    @CacheEvict(cacheNames = CacheConfig.PESSOAS, allEntries = true)
     public Unidade atualizar(Integer id, UnidadeRequest request) {
         Unidade unidade = buscarPorId(id);
         aplicar(unidade, request);
@@ -65,6 +68,7 @@ public class UnidadeService {
     // Apagar a unidade nunca apaga pessoa: quem estava nela fica sem unidade,
     // como no "remover da classe".
     @Transactional
+    @CacheEvict(cacheNames = CacheConfig.PESSOAS, allEntries = true)
     public void deletar(Integer id) {
         Unidade unidade = buscarPorId(id);
 

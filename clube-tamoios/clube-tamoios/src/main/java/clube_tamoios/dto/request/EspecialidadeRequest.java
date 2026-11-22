@@ -14,9 +14,6 @@ public class EspecialidadeRequest {
 
     private String descricao;
 
-    @Size(max = 500, message = "O caminho da imagem deve ter no máximo 500 caracteres")
-    private String imagem;
-
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }
 
@@ -25,7 +22,4 @@ public class EspecialidadeRequest {
 
     public String getDescricao() { return descricao; }
     public void setDescricao(String descricao) { this.descricao = descricao; }
-
-    public String getImagem() { return imagem; }
-    public void setImagem(String imagem) { this.imagem = imagem; }
 }

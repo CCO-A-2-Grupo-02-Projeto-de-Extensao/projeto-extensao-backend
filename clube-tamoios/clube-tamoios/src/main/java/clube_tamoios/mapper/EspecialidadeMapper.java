@@ -4,6 +4,7 @@ import clube_tamoios.dto.response.EspecialidadeResponse;
 import clube_tamoios.entity.Especialidade;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class EspecialidadeMapper {
 
@@ -14,10 +15,11 @@ public class EspecialidadeMapper {
         dto.setCategoria(entity.getCategoria());
         dto.setDescricao(entity.getDescricao());
         dto.setImagem(entity.getImagem());
+        dto.setIdInsignia(entity.getIdInsignia());
         return dto;
     }
 
     public static List<EspecialidadeResponse> toResponse(List<Especialidade> entities) {
-        return entities.stream().map(EspecialidadeMapper::toResponse).toList();
+        return entities.stream().map(EspecialidadeMapper::toResponse).collect(Collectors.toList());
     }
 }

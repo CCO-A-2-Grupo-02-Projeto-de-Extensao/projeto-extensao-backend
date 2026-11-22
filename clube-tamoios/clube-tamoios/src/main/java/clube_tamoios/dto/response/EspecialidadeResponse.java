@@ -1,5 +1,6 @@
 package clube_tamoios.dto.response;
 
+
 public class EspecialidadeResponse {
 
     private Integer id;
@@ -7,6 +8,7 @@ public class EspecialidadeResponse {
     private String categoria;
     private String descricao;
     private String imagem;
+    private Integer idInsignia;
 
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }
@@ -22,4 +24,7 @@ public class EspecialidadeResponse {
 
     public String getImagem() { return imagem; }
     public void setImagem(String imagem) { this.imagem = imagem; }
+
+    public Integer getIdInsignia() { return idInsignia; }
+    public void setIdInsignia(Integer idInsignia) { this.idInsignia = idInsignia; }
 }
