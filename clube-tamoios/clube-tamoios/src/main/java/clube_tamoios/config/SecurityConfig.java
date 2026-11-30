@@ -62,6 +62,9 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/auth/**",
                                 "/usuarios/login",
+                                // Erro que acontece fora do controller (ex.: upload grande demais)
+                                // é reencaminhado para /error; bloqueá-lo vira um 403 sem corpo.
+                                "/error",
                                 "/swagger-ui/**",
                                 "/v3/api-docs/**",
                                 "/swagger-ui.html"

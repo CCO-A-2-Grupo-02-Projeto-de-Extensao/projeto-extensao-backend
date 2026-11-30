@@ -74,6 +74,7 @@ public class PessoaService {
     }
 
     private void aplicarCampos(Pessoa pessoa, PessoaCadastroRequest request) {
+        validarCpfUnico(request.getCpf(), pessoa.getIdPessoa());
         pessoa.setNome(request.getNome());
         pessoa.setCpf(request.getCpf());
         pessoa.setRg(request.getRg());
@@ -141,6 +142,30 @@ public class PessoaService {
         }
 
         return pessoaRepository.save(pessoa);
+    }
+
+    private static String soDigitos(String cpf) {
+        return cpf == null ? "" : cpf.replaceAll("\\D", "");
+    }
+
+    // Compara só os dígitos: "123.456.789-00" e "12345678900" são o mesmo CPF.
+    // Inclui inativos de propósito: quem volta ao clube deve ser reativado,
+    // não cadastrado de novo.
+    private void validarCpfUnico(String cpf, Integer idPessoaAtual) {
+        String digitos = soDigitos(cpf);
+        if (digitos.isEmpty()) {
+            return;
+        }
+
+        pessoaRepository.findAll().stream()
+                .filter(outra -> !outra.getIdPessoa().equals(idPessoaAtual))
+                .filter(outra -> digitos.equals(soDigitos(outra.getCpf())))
+                .findFirst()
+                .ifPresent(outra -> {
+                    throw new RegraDeNegocioException("Já existe um cadastro com este CPF: "
+                            + outra.getNome()
+                            + (Boolean.TRUE.equals(outra.getAtivo()) ? "." : " (inativo — reative o cadastro em vez de criar outro)."));
+                });
     }
 
     private static String normalizar(String valor) {
