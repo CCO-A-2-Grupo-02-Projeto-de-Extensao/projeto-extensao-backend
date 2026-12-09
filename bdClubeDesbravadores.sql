@@ -33,7 +33,9 @@ CREATE TABLE IF NOT EXISTS evento (
     descricao TEXT,
     serie VARCHAR(36),
     repeticao VARCHAR(20),
-    repetir_ate DATE
+    repetir_ate DATE,
+    aviso_novo_pendente BIT(1),
+    lembrete_enviado_em DATETIME(6)
 );
 
 CREATE TABLE IF NOT EXISTS chamada (

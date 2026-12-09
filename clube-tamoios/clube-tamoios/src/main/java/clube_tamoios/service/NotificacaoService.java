@@ -24,9 +24,22 @@ public class NotificacaoService {
     @Value("${app.notifications.sns.topic-arn:}")
     private String snsTopicArn;
 
+    @Value("${spring.mail.username:}")
+    private String usuarioSmtp;
+
     public NotificacaoService(SnsClient snsClient, EmailService emailService) {
         this.snsClient = snsClient;
         this.emailService = emailService;
+    }
+
+    // Há por onde mandar: o tópico SNS ou uma conta SMTP de verdade. Na
+    // instalação local sem e-mail a conta vem vazia; em dev, com o exemplo
+    // do application.properties.
+    public boolean envioConfigurado() {
+        if (snsHabilitado && snsTopicArn != null && !snsTopicArn.isBlank()) {
+            return true;
+        }
+        return usuarioSmtp != null && !usuarioSmtp.isBlank() && !"usuario@exemplo.com".equals(usuarioSmtp.trim());
     }
 
     public void enviar(String para, String assunto, String mensagem) {
@@ -58,9 +71,22 @@ public class NotificacaoService {
             return;
         }
 
+        // Um endereço recusado não impede os outros. Só falha se nenhum saiu,
+        // que é o caso de conta ou senha erradas.
+        RuntimeException ultimaFalha = null;
+        int enviados = 0;
         for (String email : emailsValidos) {
-            emailService.sendSimpleEmail(email, assunto, mensagem);
-            log.info("Notificacao enviada por SMTP para {}", email);
+            try {
+                emailService.sendSimpleEmail(email, assunto, mensagem);
+                enviados++;
+                log.info("Notificacao enviada por SMTP para {}", email);
+            } catch (RuntimeException e) {
+                ultimaFalha = e;
+                log.warn("Falha ao enviar notificação por SMTP para {}: {}", email, e.getMessage());
+            }
+        }
+        if (enviados == 0 && ultimaFalha != null) {
+            throw ultimaFalha;
         }
     }
 

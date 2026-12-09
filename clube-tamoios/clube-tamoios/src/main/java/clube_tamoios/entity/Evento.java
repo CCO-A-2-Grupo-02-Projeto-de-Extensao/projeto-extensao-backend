@@ -2,6 +2,7 @@ package clube_tamoios.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "evento")
@@ -36,6 +37,15 @@ public class Evento {
     @Column(name = "repetir_ate")
     private LocalDate repetirAte;
 
+    // Aviso por e-mail de evento novo ainda não enviado (ver AvisoEventoService).
+    // Nulo nos eventos anteriores a esse recurso e nos criados por edição ou extensão de série.
+    @Column(name = "aviso_novo_pendente")
+    private Boolean avisoNovoPendente;
+
+    // Quando saiu o lembrete da véspera. Volta a nulo se a data do evento mudar.
+    @Column(name = "lembrete_enviado_em")
+    private LocalDateTime lembreteEnviadoEm;
+
     // Getters e Setters
     public Integer getIdEvento() { return idEvento; }
     public void setIdEvento(Integer idEvento) { this.idEvento = idEvento; }
@@ -55,4 +65,8 @@ public class Evento {
     public void setRepeticao(String repeticao) { this.repeticao = repeticao; }
     public LocalDate getRepetirAte() { return repetirAte; }
     public void setRepetirAte(LocalDate repetirAte) { this.repetirAte = repetirAte; }
+    public Boolean getAvisoNovoPendente() { return avisoNovoPendente; }
+    public void setAvisoNovoPendente(Boolean avisoNovoPendente) { this.avisoNovoPendente = avisoNovoPendente; }
+    public LocalDateTime getLembreteEnviadoEm() { return lembreteEnviadoEm; }
+    public void setLembreteEnviadoEm(LocalDateTime lembreteEnviadoEm) { this.lembreteEnviadoEm = lembreteEnviadoEm; }
 }

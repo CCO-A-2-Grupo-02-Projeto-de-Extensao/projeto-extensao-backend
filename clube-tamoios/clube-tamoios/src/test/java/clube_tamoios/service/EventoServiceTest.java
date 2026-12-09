@@ -340,4 +340,49 @@ class EventoServiceTest {
 
         assertThrows(RegraDeNegocioException.class, () -> service.deletar(1, "ALGUNS"));
     }
+
+    @Test
+    @DisplayName("Evento novo de data futura entra na fila do aviso por e-mail")
+    void eventoFuturoFicaPendenteDeAviso() {
+        when(repository.save(any(Evento.class))).then(returnsFirstArg());
+        EventoRequest request = new EventoRequest();
+        request.setNome("Campori");
+        request.setDataInicio(LocalDate.now(AvisoEventoService.FUSO).plusDays(10));
+
+        Evento evento = service.cadastrar(request);
+
+        assertTrue(evento.getAvisoNovoPendente());
+        assertNull(evento.getLembreteEnviadoEm());
+    }
+
+    @Test
+    @DisplayName("Evento de hoje (o que a Chamada cria) não gera aviso nem lembrete")
+    void eventoDeHojeNaoGeraAviso() {
+        when(repository.save(any(Evento.class))).then(returnsFirstArg());
+        EventoRequest request = new EventoRequest();
+        request.setNome("Chamada - hoje");
+        request.setDataInicio(LocalDate.now(AvisoEventoService.FUSO));
+
+        Evento evento = service.cadastrar(request);
+
+        assertFalse(evento.getAvisoNovoPendente());
+        assertNotNull(evento.getLembreteEnviadoEm());
+    }
+
+    @Test
+    @DisplayName("Remarcar a data de um evento libera um lembrete novo; mudar só o nome, não")
+    void remarcarLiberaLembreteNovo() {
+        List<Evento> serie = serieDeTres();
+        when(repository.save(any(Evento.class))).then(returnsFirstArg());
+        java.time.LocalDateTime enviado = java.time.LocalDateTime.of(2026, 1, 1, 8, 0);
+        serie.get(1).setLembreteEnviadoEm(enviado);
+
+        EventoRequest mesmoDia = requestRepetido("SEMANAL", serie.get(1).getDataInicio(), null, null);
+        mesmoDia.setNome("Reunião com outro nome");
+        service.atualizar(2, mesmoDia, EventoService.ESTE);
+        assertEquals(enviado, serie.get(1).getLembreteEnviadoEm());
+
+        service.atualizar(2, requestRepetido("SEMANAL", serie.get(1).getDataInicio().plusDays(1), null, null), EventoService.ESTE);
+        assertNull(serie.get(1).getLembreteEnviadoEm());
+    }
 }

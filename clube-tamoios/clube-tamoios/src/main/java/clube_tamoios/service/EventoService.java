@@ -10,6 +10,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -35,7 +36,7 @@ public class EventoService {
 
     @Transactional
     public Evento cadastrar(EventoRequest request) {
-        return criarOcorrencias(request, request.getDataInicio(), List.of()).get(0);
+        return criarOcorrencias(request, request.getDataInicio(), List.of(), true).get(0);
     }
 
     @Transactional
@@ -66,7 +67,7 @@ public class EventoService {
         repository.deleteAll(alvos.stream().filter(alvo -> !comChamada.contains(alvo)).toList());
         encerrarAntesDe(evento, escopo);
 
-        List<Evento> criados = criarOcorrencias(request, inicio, comChamada);
+        List<Evento> criados = criarOcorrencias(request, inicio, comChamada, false);
         comChamada.stream().filter(antigo -> !criados.contains(antigo)).forEach(this::desvincular);
 
         return criados.stream()
@@ -75,7 +76,8 @@ public class EventoService {
                 .orElse(criados.get(0));
     }
 
-    private List<Evento> criarOcorrencias(EventoRequest request, LocalDate inicio, List<Evento> aproveitar) {
+    // novo = cadastro pela agenda: as ocorrências entram na fila do aviso por e-mail.
+    private List<Evento> criarOcorrencias(EventoRequest request, LocalDate inicio, List<Evento> aproveitar, boolean novo) {
         String repeticao = semBranco(request.getRepeticao());
         List<LocalDate> datas = datasDasOcorrencias(repeticao, inicio, request.getRepetirAte());
         String serie = repeticao != null ? UUID.randomUUID().toString() : null;
@@ -91,12 +93,27 @@ public class EventoService {
             evento.setSerie(serie);
             evento.setRepeticao(repeticao);
             evento.setRepetirAte(repeticao != null ? request.getRepetirAte() : null);
+            if (novo) marcarParaAviso(evento);
             criados.add(repository.save(evento));
         }
         return criados;
     }
 
+    // Só evento de data futura ganha o aviso de "evento novo". O de hoje ou de
+    // data passada já nasce com o lembrete dado: é o que a tela de Chamada cria
+    // ao salvar a chamada de um dia sem evento, e ninguém precisa de e-mail disso.
+    private void marcarParaAviso(Evento evento) {
+        LocalDate hoje = LocalDate.now(AvisoEventoService.FUSO);
+        boolean futuro = evento.getDataInicio() != null && evento.getDataInicio().isAfter(hoje);
+        evento.setAvisoNovoPendente(futuro);
+        evento.setLembreteEnviadoEm(futuro ? null : LocalDateTime.now(AvisoEventoService.FUSO));
+    }
+
     private void preencher(Evento evento, EventoRequest request, LocalDate inicio, Long duracao) {
+        // Evento remarcado precisa de um lembrete novo, para a data nova.
+        if (evento.getDataInicio() != null && !evento.getDataInicio().equals(inicio)) {
+            evento.setLembreteEnviadoEm(null);
+        }
         evento.setNome(request.getNome());
         evento.setTipo(request.getTipo());
         evento.setDataInicio(inicio);
