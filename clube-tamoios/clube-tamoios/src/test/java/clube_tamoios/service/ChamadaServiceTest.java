@@ -5,6 +5,7 @@ import clube_tamoios.entity.Chamada;
 import clube_tamoios.entity.Evento;
 import clube_tamoios.exception.EntidadeNaoEncontradaException;
 import clube_tamoios.repository.ChamadaRepository;
+import clube_tamoios.repository.ChamadaResumo;
 import clube_tamoios.repository.EventoRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -14,6 +15,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -69,5 +71,15 @@ class ChamadaServiceTest {
 
         assertThrows(EntidadeNaoEncontradaException.class, () -> service.cadastrar(request));
         verify(chamadaRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("Deve repassar o ano ao buscar o histórico de chamadas")
+    void deveListarHistoricoDoAno() {
+        List<ChamadaResumo> historico = List.of(mock(ChamadaResumo.class));
+        when(chamadaRepository.resumirHistorico(2026)).thenReturn(historico);
+
+        assertSame(historico, service.listarHistorico(2026));
+        verify(chamadaRepository).resumirHistorico(2026);
     }
 }

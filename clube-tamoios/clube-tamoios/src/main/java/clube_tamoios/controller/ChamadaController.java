@@ -2,6 +2,7 @@ package clube_tamoios.controller;
 
 import clube_tamoios.dto.request.ChamadaRequest;
 import clube_tamoios.dto.response.ChamadaResponse;
+import clube_tamoios.dto.response.ChamadaResumoResponse;
 import clube_tamoios.mapper.ChamadaMapper;
 import clube_tamoios.service.ChamadaService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -28,6 +29,13 @@ public class ChamadaController {
     @Operation(summary = "Criar nova chamada vinculada a um evento")
     public ResponseEntity<ChamadaResponse> cadastrar(@RequestBody @Valid ChamadaRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(ChamadaMapper.toResponse(service.cadastrar(request)));
+    }
+
+    @GetMapping
+    @Operation(summary = "Histórico de chamadas com a contagem de presentes (opcional: ?ano=2026)")
+    public ResponseEntity<List<ChamadaResumoResponse>> listarHistorico(
+            @RequestParam(required = false) Integer ano) {
+        return ResponseEntity.ok(ChamadaMapper.toResumoResponse(service.listarHistorico(ano)));
     }
 
     @GetMapping("/evento/{idEvento}")

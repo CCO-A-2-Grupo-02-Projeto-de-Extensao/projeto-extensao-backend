@@ -3,6 +3,7 @@ package clube_tamoios.controller;
 import clube_tamoios.dto.request.ChamadaRequest;
 import clube_tamoios.entity.Chamada;
 import clube_tamoios.entity.Evento;
+import clube_tamoios.repository.ChamadaResumo;
 import clube_tamoios.service.ChamadaService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
@@ -19,6 +20,7 @@ import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -87,5 +89,41 @@ class ChamadaControllerTest {
 
         mockMvc.perform(delete("/chamadas/1"))
                 .andExpect(status().isNoContent());
+    }
+
+    @Test
+    @DisplayName("Deve retornar 200 OK com o histórico de chamadas do ano")
+    void deveRetornar200AoListarHistorico() throws Exception {
+        when(service.listarHistorico(2026))
+                .thenReturn(List.of(resumo(7, LocalDate.of(2026, 12, 6), 45L, 50L)));
+
+        mockMvc.perform(get("/chamadas").param("ano", "2026"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].idChamada").value(7))
+                .andExpect(jsonPath("$[0].dataChamada").value("2026-12-06"))
+                .andExpect(jsonPath("$[0].presentes").value(45))
+                .andExpect(jsonPath("$[0].total").value(50));
+    }
+
+    @Test
+    @DisplayName("Deve listar o histórico de todos os anos quando o ano não vem")
+    void deveListarHistoricoSemAno() throws Exception {
+        when(service.listarHistorico(null)).thenReturn(List.of());
+
+        mockMvc.perform(get("/chamadas"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isEmpty());
+
+        verify(service).listarHistorico(null);
+    }
+
+    private static ChamadaResumo resumo(Integer id, LocalDate data, Long presentes, Long total) {
+        return new ChamadaResumo() {
+            public Integer getIdChamada() { return id; }
+            public LocalDate getDataChamada() { return data; }
+            public String getTitulo() { return "Chamada - " + data; }
+            public Long getPresentes() { return presentes; }
+            public Long getTotal() { return total; }
+        };
     }
 }

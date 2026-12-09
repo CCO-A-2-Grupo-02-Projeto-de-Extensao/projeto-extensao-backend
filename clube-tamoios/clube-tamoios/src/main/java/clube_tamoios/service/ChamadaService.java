@@ -5,6 +5,7 @@ import clube_tamoios.entity.Chamada;
 import clube_tamoios.entity.Evento;
 import clube_tamoios.exception.EntidadeNaoEncontradaException;
 import clube_tamoios.repository.ChamadaRepository;
+import clube_tamoios.repository.ChamadaResumo;
 import clube_tamoios.repository.EventoRepository;
 import org.springframework.stereotype.Service;
 import java.time.LocalDate;
@@ -39,6 +40,11 @@ public class ChamadaService {
     public Chamada buscarPorId(Integer id) {
         return chamadaRepository.findById(id)
                 .orElseThrow(() -> new EntidadeNaoEncontradaException("Chamada não encontrada: " + id));
+    }
+
+    /** Histórico com a contagem de presentes de cada chamada. Ano nulo = todos. */
+    public List<ChamadaResumo> listarHistorico(Integer ano) {
+        return chamadaRepository.resumirHistorico(ano);
     }
 
     public Optional<Chamada> buscarPorData(LocalDate data) {
