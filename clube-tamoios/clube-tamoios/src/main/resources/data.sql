@@ -70,9 +70,6 @@ INSERT IGNORE INTO Especialidade (idEspecialidade, nome, categoria, descricao, i
     (12, 'Arte de Contar Histórias Cristãs', 'Atividades Missionárias e Comunitárias (AM)', 'Preparo e apresentação de histórias bíblicas para diferentes faixas etárias.', '/insignias/arte-de-contar-historias-cristas.webp'),
     (13, 'Cidadania Cristã', 'Atividades Missionárias e Comunitárias (AM)', 'Deveres do cidadão e o papel do cristão na vida pública e comunitária.', '/insignias/cidadania-crista.webp'),
     (14, 'Adoração Cristã', 'Atividades Missionárias e Comunitárias (AM)', 'Formas de culto e participação do desbravador na adoração em grupo.', '/insignias/adoracao-crista.webp'),
-    (15, 'Compaixão', 'Atividades Missionárias e Comunitárias (AM)', 'Prática do cuidado com o próximo por meio de ações concretas de serviço.', NULL),
-    (16, 'Melhoramento da Comunidade', 'Atividades Missionárias e Comunitárias (AM)', 'Diagnóstico de necessidades locais e execução de um projeto de melhoria.', NULL),
-    (17, 'Prevenção ao Crime', 'Atividades Missionárias e Comunitárias (AM)', 'Noções de segurança pessoal, prevenção e apoio à comunidade.', NULL),
     (18, 'Carpintaria', 'Atividades Profissionais (AP)', 'Uso de ferramentas manuais, tipos de madeira e execução de peças simples.', '/insignias/carpintaria.webp'),
     (19, 'Comunicações', 'Atividades Profissionais (AP)', 'Meios de comunicação, transmissão de mensagens e códigos usados no clube.', '/insignias/comunicacoes.webp'),
     (20, 'Computadores', 'Atividades Profissionais (AP)', 'Componentes, uso responsável e noções de manutenção de computadores.', '/insignias/computadores.webp'),
@@ -83,23 +80,15 @@ INSERT IGNORE INTO Especialidade (idEspecialidade, nome, categoria, descricao, i
     (25, 'Canoagem', 'Atividades Recreativas (AR)', 'Manejo da canoa, remadas básicas e segurança na água.', '/insignias/canoagem.webp'),
     (26, 'Ciclismo', 'Atividades Recreativas (AR)', 'Manutenção da bicicleta, regras de trânsito e condução segura.', '/insignias/ciclismo.webp'),
     (27, 'Espeleologia', 'Atividades Recreativas (AR)', 'Formação de cavernas, equipamentos e segurança na exploração subterrânea.', '/insignias/espeleologia.webp'),
-    (28, 'Xadrez', 'Atividades Recreativas (AR)', 'Movimentos das peças, aberturas básicas e conduta esportiva no jogo.', NULL),
     (29, 'Química', 'Ciência e Saúde (CS)', 'Estados da matéria, reações simples e segurança na manipulação de substâncias.', '/insignias/quimica.webp'),
     (30, 'Reanimação Cardiopulmonar', 'Ciência e Saúde (CS)', 'Reconhecimento da parada cardiorrespiratória e execução das manobras de RCP.', '/insignias/reanimacao-cardiopulmonar.webp'),
-    (31, 'Sistema Cardiopulmonar', 'Ciência e Saúde (CS)', 'Anatomia e funcionamento do coração e dos pulmões e hábitos que os preservam.', NULL),
-    (32, 'Consciência sobre o Câncer', 'Ciência e Saúde (CS)', 'Fatores de risco, prevenção e importância do diagnóstico precoce.', NULL),
     (33, 'Citologia', 'Ciência e Saúde (CS)', 'Estrutura da célula, suas organelas e o uso do microscópio.', '/insignias/citologia.webp'),
-    (34, 'Recifes de Coral', 'Estudo da Natureza (EN)', 'Formação dos recifes, espécies associadas e ameaças à sua conservação.', NULL),
     (35, 'Plantas Carnívoras', 'Estudo da Natureza (EN)', 'Espécies, mecanismos de captura e cultivo de plantas carnívoras.', '/insignias/plantas-carnivoras.webp'),
     (36, 'Crustáceos', 'Estudo da Natureza (EN)', 'Características, ciclo de vida e importância ecológica dos crustáceos.', '/insignias/crustaceos.webp'),
     (37, 'Cetáceos', 'Estudo da Natureza (EN)', 'Baleias e golfinhos: comportamento, migração e conservação.', '/insignias/cetaceos.webp'),
     (38, 'Gatos', 'Estudo da Natureza (EN)', 'Raças, comportamento e cuidados básicos com gatos domésticos.', '/insignias/gatos.webp'),
     (39, 'Cigarras', 'Estudo da Natureza (EN)', 'Ciclo de vida, canto e papel das cigarras no ambiente.', '/insignias/cigarras.webp'),
-    (40, 'Mudança Climática', 'Estudo da Natureza (EN)', 'Causas e efeitos da mudança do clima e atitudes de redução de impacto.', NULL),
-    (41, 'Cristais', 'Estudo da Natureza (EN)', 'Formação, sistemas cristalinos e identificação de cristais comuns.', NULL),
     (42, 'Arte Culinária', 'Habilidades Domésticas (HD)', 'Higiene, medidas, métodos de cocção e preparo de refeições simples.', '/insignias/arte-culinaria.webp'),
-    (43, 'Segurança na Cozinha', 'Habilidades Domésticas (HD)', 'Prevenção de queimaduras e cortes e manuseio seguro de alimentos.', NULL),
-    (44, 'Preparo de Alimentos Culturais', 'Habilidades Domésticas (HD)', 'Pratos típicos de diferentes culturas e o contexto em que surgiram.', NULL),
     (45, 'Cuidado de Crianças', 'Habilidades Domésticas (HD)', 'Rotina, segurança e cuidados básicos no atendimento a crianças pequenas.', '/insignias/cuidado-de-criancas.webp'),
     (46, 'Herança Cultural', 'Especialidades Regionais (ER)', 'Origens, costumes e manifestações culturais da própria região.', '/insignias/heranca-cultural.webp'),
     (47, 'Diversidade Cultural', 'Especialidades Regionais (ER)', 'Convivência e respeito entre povos e culturas diferentes.', '/insignias/diversidade-cultural.webp');
@@ -107,7 +96,7 @@ INSERT IGNORE INTO Especialidade (idEspecialidade, nome, categoria, descricao, i
 -- Instalações antigas ainda guardam o link da wiki.pathfindersonline.org, que
 -- passou a bloquear as imagens. Troca só as que continuam com esse link (não
 -- mexe em insígnia enviada pelo clube): as que têm cópia em public/insignias do
--- frontend passam a usá-la, as outras ficam nulas e a tela mostra um traço.
+-- frontend passam a usá-la, as outras ficam nulas e saem no DELETE abaixo.
 UPDATE Especialidade SET imagem = CASE idEspecialidade
         WHEN 1 THEN '/insignias/ceramica.webp'
         WHEN 2 THEN '/insignias/croche.webp'
@@ -149,12 +138,31 @@ UPDATE Especialidade SET imagem = CASE idEspecialidade
     END
 WHERE imagem LIKE 'https://wiki.pathfindersonline.org/%';
 
+-- As 11 especialidades sem insígnia em nenhuma fonte saíram do seed (dez/2026).
+-- Em instalações que já existem, saem só se o clube não usou: sem insígnia
+-- enviada e sem desbravador que a tenha concluído. Os vínculos com classes vão
+-- antes, porque o esquema criado pelo Hibernate não tem ON DELETE CASCADE.
+DELETE d FROM Disciplina d
+    JOIN Especialidade e ON e.idEspecialidade = d.Especialidade_idEspecialidade
+WHERE e.idEspecialidade IN (15, 16, 17, 28, 31, 32, 34, 40, 41, 43, 44)
+  AND e.nome IN ('Compaixão', 'Melhoramento da Comunidade', 'Prevenção ao Crime', 'Xadrez', 'Sistema Cardiopulmonar', 'Consciência sobre o Câncer', 'Recifes de Coral', 'Mudança Climática', 'Cristais', 'Segurança na Cozinha', 'Preparo de Alimentos Culturais')
+  AND e.imagem IS NULL AND e.Documento_idInsignia IS NULL
+  AND NOT EXISTS (SELECT 1 FROM Especialidade_concluida c WHERE c.Especialidade_idEspecialidade = e.idEspecialidade);
 
--- Disciplina
-INSERT IGNORE INTO Disciplina (Classe_idClasse, Especialidade_idEspecialidade) VALUES
-    (1, 22), (1, 42), (1, 38), (1, 12), (1, 26),
-    (2, 23), (2, 25), (2, 35), (2, 19), (2, 15),
-    (3, 24), (3, 34), (3, 29), (3, 2), (3, 13),
-    (4, 30), (4, 36), (4, 18), (4, 43), (4, 16),
-    (5, 31), (5, 40), (5, 20), (5, 6), (5, 46),
-    (6, 27), (6, 37), (6, 8), (6, 28), (6, 47);
+DELETE e FROM Especialidade e
+WHERE e.idEspecialidade IN (15, 16, 17, 28, 31, 32, 34, 40, 41, 43, 44)
+  AND e.nome IN ('Compaixão', 'Melhoramento da Comunidade', 'Prevenção ao Crime', 'Xadrez', 'Sistema Cardiopulmonar', 'Consciência sobre o Câncer', 'Recifes de Coral', 'Mudança Climática', 'Cristais', 'Segurança na Cozinha', 'Preparo de Alimentos Culturais')
+  AND e.imagem IS NULL AND e.Documento_idInsignia IS NULL
+  AND NOT EXISTS (SELECT 1 FROM Especialidade_concluida c WHERE c.Especialidade_idEspecialidade = e.idEspecialidade);
+
+
+-- Disciplina: as classes começam sem especialidades. Quais especialidades cada
+-- classe exige é o clube que define, na aba Especialidades da classe; o seed
+-- antigo ligava 5 por classe sem base nenhuma. Instalações que ainda têm
+-- exatamente essas ligações antigas, sem nenhuma mudança do clube, ficam vazias;
+-- se o clube mexeu em qualquer uma, nada é apagado.
+DELETE FROM Disciplina
+WHERE (Classe_idClasse, Especialidade_idEspecialidade) IN ((1, 22), (1, 42), (1, 38), (1, 12), (1, 26), (2, 23), (2, 25), (2, 35), (2, 19), (3, 24), (3, 29), (3, 2), (3, 13), (4, 30), (4, 36), (4, 18), (5, 20), (5, 6), (5, 46), (6, 27), (6, 37), (6, 8), (6, 47))
+  AND (SELECT n FROM (SELECT COUNT(*) AS n FROM Disciplina) total) = 23
+  AND (SELECT n FROM (SELECT COUNT(*) AS n FROM Disciplina
+        WHERE (Classe_idClasse, Especialidade_idEspecialidade) IN ((1, 22), (1, 42), (1, 38), (1, 12), (1, 26), (2, 23), (2, 25), (2, 35), (2, 19), (3, 24), (3, 29), (3, 2), (3, 13), (4, 30), (4, 36), (4, 18), (5, 20), (5, 6), (5, 46), (6, 27), (6, 37), (6, 8), (6, 47))) antigas) = 23;
