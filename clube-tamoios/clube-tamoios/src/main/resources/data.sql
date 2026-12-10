@@ -56,53 +56,99 @@ INSERT IGNORE INTO turma (idTurma, Classe_idClasse, Unidade_idUnidade) VALUES
 
 -- Especialidade
 INSERT IGNORE INTO Especialidade (idEspecialidade, nome, categoria, descricao, imagem) VALUES
-    (1, 'Cerâmica', 'Artes e Habilidades Manuais (HM)', 'Modelagem e queima de peças em argila, das técnicas de preparo da massa ao acabamento.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Ceramics_AY_Honor.png?width=120'),
-    (2, 'Crochê', 'Artes e Habilidades Manuais (HM)', 'Pontos básicos do crochê e confecção de peças simples com agulha e linha.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Crocheting_AY_Honor.png?width=120'),
-    (3, 'Decoração de Bolos', 'Artes e Habilidades Manuais (HM)', 'Técnicas de cobertura, bicos e acabamento na decoração de bolos.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Cake_Decorating_AY_Honor.png?width=120'),
-    (4, 'Confecção de Velas', 'Artes e Habilidades Manuais (HM)', 'Preparo de parafina, pavios e moldes para a produção artesanal de velas.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Candle_Making_AY_Honor.png?width=120'),
-    (5, 'Esmaltado em Cobre', 'Artes e Habilidades Manuais (HM)', 'Aplicação de esmalte sobre peças de cobre com uso de forno e pigmentos.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Copper_Enameling_AY_Honor.png?width=120'),
-    (6, 'Ponto Cruz Contado', 'Artes e Habilidades Manuais (HM)', 'Leitura de gráficos e execução de bordado em ponto cruz sobre tecido de trama contada.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Counted_Cross_Stitch_AY_Honor.png?width=120'),
-    (7, 'Fuxico', 'Artes e Habilidades Manuais (HM)', 'Confecção de rosetas de tecido e sua aplicação em peças decorativas.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Fuxico_AY_Honor.png?width=120'),
-    (8, 'Agricultura', 'Atividades Agrícolas (AA)', 'Preparo do solo, plantio, tratos culturais e colheita de culturas comuns.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Agriculture_AY_Honor.png?width=120'),
-    (9, 'Apicultura', 'Atividades Agrícolas (AA)', 'Manejo de colmeias, comportamento das abelhas e extração segura do mel.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Beekeeping_AY_Honor.png?width=120'),
-    (10, 'Criação de Gado', 'Atividades Agrícolas (AA)', 'Manejo, alimentação e cuidados sanitários na criação de bovinos.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Cattle_Husbandry_AY_Honor.png?width=120'),
-    (11, 'Cactos', 'Atividades Agrícolas (AA)', 'Identificação, cultivo e propagação de cactos e outras suculentas.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Cacti_AY_Honor.png?width=120'),
-    (12, 'Arte de Contar Histórias Cristãs', 'Atividades Missionárias e Comunitárias (AM)', 'Preparo e apresentação de histórias bíblicas para diferentes faixas etárias.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Christian_Storytelling_AY_Honor.png?width=120'),
-    (13, 'Cidadania Cristã', 'Atividades Missionárias e Comunitárias (AM)', 'Deveres do cidadão e o papel do cristão na vida pública e comunitária.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Christian_Citizenship_AY_Honor.png?width=120'),
-    (14, 'Adoração Cristã', 'Atividades Missionárias e Comunitárias (AM)', 'Formas de culto e participação do desbravador na adoração em grupo.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Christian_Worship_AY_Honor.png?width=120'),
-    (15, 'Compaixão', 'Atividades Missionárias e Comunitárias (AM)', 'Prática do cuidado com o próximo por meio de ações concretas de serviço.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Compassion_AY_Honor.png?width=120'),
-    (16, 'Melhoramento da Comunidade', 'Atividades Missionárias e Comunitárias (AM)', 'Diagnóstico de necessidades locais e execução de um projeto de melhoria.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Community_Improvement_AY_Honor.png?width=120'),
-    (17, 'Prevenção ao Crime', 'Atividades Missionárias e Comunitárias (AM)', 'Noções de segurança pessoal, prevenção e apoio à comunidade.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Crime_Prevention_AY_Honor.png?width=120'),
-    (18, 'Carpintaria', 'Atividades Profissionais (AP)', 'Uso de ferramentas manuais, tipos de madeira e execução de peças simples.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Carpentry_AY_Honor.png?width=120'),
-    (19, 'Comunicações', 'Atividades Profissionais (AP)', 'Meios de comunicação, transmissão de mensagens e códigos usados no clube.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Communications_AY_Honor.png?width=120'),
-    (20, 'Computadores', 'Atividades Profissionais (AP)', 'Componentes, uso responsável e noções de manutenção de computadores.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Computers_AY_Honor.png?width=120'),
-    (21, 'Radioamadorismo', 'Atividades Profissionais (AP)', 'Operação de rádio de faixa cidadã, etiqueta de comunicação e alcance.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/CB_Radio_AY_Honor.png?width=120'),
-    (22, 'Acampamento', 'Atividades Recreativas (AR)', 'Montagem de barracas, escolha do terreno e organização da vida no campo.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Camping_AY_Honor.png?width=120'),
-    (23, 'Arte de Acampar', 'Atividades Recreativas (AR)', 'Técnicas de campo, uso de cordas, fogueiras e equipamentos de acampamento.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Camp_Craft_AY_Honor.png?width=120'),
-    (24, 'Segurança no Acampamento', 'Atividades Recreativas (AR)', 'Prevenção de acidentes, cuidados com fogo e procedimentos de emergência no campo.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Camp_Safety_AY_Honor.png?width=120'),
-    (25, 'Canoagem', 'Atividades Recreativas (AR)', 'Manejo da canoa, remadas básicas e segurança na água.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Canoeing_AY_Honor.png?width=120'),
-    (26, 'Ciclismo', 'Atividades Recreativas (AR)', 'Manutenção da bicicleta, regras de trânsito e condução segura.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Cycling_AY_Honor.png?width=120'),
-    (27, 'Espeleologia', 'Atividades Recreativas (AR)', 'Formação de cavernas, equipamentos e segurança na exploração subterrânea.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Caving_AY_Honor.png?width=120'),
-    (28, 'Xadrez', 'Atividades Recreativas (AR)', 'Movimentos das peças, aberturas básicas e conduta esportiva no jogo.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Chess_AY_Honor.png?width=120'),
-    (29, 'Química', 'Ciência e Saúde (CS)', 'Estados da matéria, reações simples e segurança na manipulação de substâncias.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Chemistry_AY_Honor.png?width=120'),
-    (30, 'Reanimação Cardiopulmonar', 'Ciência e Saúde (CS)', 'Reconhecimento da parada cardiorrespiratória e execução das manobras de RCP.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/CPR_AY_Honor.png?width=120'),
-    (31, 'Sistema Cardiopulmonar', 'Ciência e Saúde (CS)', 'Anatomia e funcionamento do coração e dos pulmões e hábitos que os preservam.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Cardiopulmonary_System_AY_Honor.png?width=120'),
-    (32, 'Consciência sobre o Câncer', 'Ciência e Saúde (CS)', 'Fatores de risco, prevenção e importância do diagnóstico precoce.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Cancer_Awareness_AY_Honor.png?width=120'),
-    (33, 'Citologia', 'Ciência e Saúde (CS)', 'Estrutura da célula, suas organelas e o uso do microscópio.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Cytology_AY_Honor.png?width=120'),
-    (34, 'Recifes de Coral', 'Estudo da Natureza (EN)', 'Formação dos recifes, espécies associadas e ameaças à sua conservação.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Coral_Reefs_AY_Honor.png?width=120'),
-    (35, 'Plantas Carnívoras', 'Estudo da Natureza (EN)', 'Espécies, mecanismos de captura e cultivo de plantas carnívoras.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Carnivorous_Plants_AY_Honor.png?width=120'),
-    (36, 'Crustáceos', 'Estudo da Natureza (EN)', 'Características, ciclo de vida e importância ecológica dos crustáceos.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Crustaceans_AY_Honor.png?width=120'),
-    (37, 'Cetáceos', 'Estudo da Natureza (EN)', 'Baleias e golfinhos: comportamento, migração e conservação.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Cetaceans_AY_Honor.png?width=120'),
-    (38, 'Gatos', 'Estudo da Natureza (EN)', 'Raças, comportamento e cuidados básicos com gatos domésticos.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Cats_AY_Honor.png?width=120'),
-    (39, 'Cigarras', 'Estudo da Natureza (EN)', 'Ciclo de vida, canto e papel das cigarras no ambiente.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Cicadas_AY_Honor.png?width=120'),
-    (40, 'Mudança Climática', 'Estudo da Natureza (EN)', 'Causas e efeitos da mudança do clima e atitudes de redução de impacto.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Climate_Change_AY_Honor.png?width=120'),
-    (41, 'Cristais', 'Estudo da Natureza (EN)', 'Formação, sistemas cristalinos e identificação de cristais comuns.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Crystals_AY_Honor.png?width=120'),
-    (42, 'Arte Culinária', 'Habilidades Domésticas (HD)', 'Higiene, medidas, métodos de cocção e preparo de refeições simples.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Cooking_AY_Honor.png?width=120'),
-    (43, 'Segurança na Cozinha', 'Habilidades Domésticas (HD)', 'Prevenção de queimaduras e cortes e manuseio seguro de alimentos.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Cooking_Safety_AY_Honor.png?width=120'),
-    (44, 'Preparo de Alimentos Culturais', 'Habilidades Domésticas (HD)', 'Pratos típicos de diferentes culturas e o contexto em que surgiram.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Cultural_Food_Preparation_AY_Honor.png?width=120'),
-    (45, 'Cuidado de Crianças', 'Habilidades Domésticas (HD)', 'Rotina, segurança e cuidados básicos no atendimento a crianças pequenas.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Child_Care_AY_Honor.png?width=120'),
-    (46, 'Herança Cultural', 'Especialidades Regionais (ER)', 'Origens, costumes e manifestações culturais da própria região.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Cultural_Heritage_AY_Honor.png?width=120'),
-    (47, 'Diversidade Cultural', 'Especialidades Regionais (ER)', 'Convivência e respeito entre povos e culturas diferentes.', 'https://wiki.pathfindersonline.org/w/Special:FilePath/Cultural_Diversity_AY_Honor.png?width=120');
+    (1, 'Cerâmica', 'Artes e Habilidades Manuais (HM)', 'Modelagem e queima de peças em argila, das técnicas de preparo da massa ao acabamento.', '/insignias/ceramica.webp'),
+    (2, 'Crochê', 'Artes e Habilidades Manuais (HM)', 'Pontos básicos do crochê e confecção de peças simples com agulha e linha.', '/insignias/croche.webp'),
+    (3, 'Decoração de Bolos', 'Artes e Habilidades Manuais (HM)', 'Técnicas de cobertura, bicos e acabamento na decoração de bolos.', '/insignias/decoracao-de-bolos.webp'),
+    (4, 'Confecção de Velas', 'Artes e Habilidades Manuais (HM)', 'Preparo de parafina, pavios e moldes para a produção artesanal de velas.', '/insignias/confeccao-de-velas.webp'),
+    (5, 'Esmaltado em Cobre', 'Artes e Habilidades Manuais (HM)', 'Aplicação de esmalte sobre peças de cobre com uso de forno e pigmentos.', '/insignias/esmaltado-em-cobre.webp'),
+    (6, 'Ponto Cruz Contado', 'Artes e Habilidades Manuais (HM)', 'Leitura de gráficos e execução de bordado em ponto cruz sobre tecido de trama contada.', '/insignias/ponto-cruz-contado.webp'),
+    (7, 'Fuxico', 'Artes e Habilidades Manuais (HM)', 'Confecção de rosetas de tecido e sua aplicação em peças decorativas.', '/insignias/fuxico.webp'),
+    (8, 'Agricultura', 'Atividades Agrícolas (AA)', 'Preparo do solo, plantio, tratos culturais e colheita de culturas comuns.', '/insignias/agricultura.webp'),
+    (9, 'Apicultura', 'Atividades Agrícolas (AA)', 'Manejo de colmeias, comportamento das abelhas e extração segura do mel.', '/insignias/apicultura.webp'),
+    (10, 'Criação de Gado', 'Atividades Agrícolas (AA)', 'Manejo, alimentação e cuidados sanitários na criação de bovinos.', '/insignias/criacao-de-gado.webp'),
+    (11, 'Cactos', 'Atividades Agrícolas (AA)', 'Identificação, cultivo e propagação de cactos e outras suculentas.', '/insignias/cactos.webp'),
+    (12, 'Arte de Contar Histórias Cristãs', 'Atividades Missionárias e Comunitárias (AM)', 'Preparo e apresentação de histórias bíblicas para diferentes faixas etárias.', '/insignias/arte-de-contar-historias-cristas.webp'),
+    (13, 'Cidadania Cristã', 'Atividades Missionárias e Comunitárias (AM)', 'Deveres do cidadão e o papel do cristão na vida pública e comunitária.', '/insignias/cidadania-crista.webp'),
+    (14, 'Adoração Cristã', 'Atividades Missionárias e Comunitárias (AM)', 'Formas de culto e participação do desbravador na adoração em grupo.', '/insignias/adoracao-crista.webp'),
+    (15, 'Compaixão', 'Atividades Missionárias e Comunitárias (AM)', 'Prática do cuidado com o próximo por meio de ações concretas de serviço.', NULL),
+    (16, 'Melhoramento da Comunidade', 'Atividades Missionárias e Comunitárias (AM)', 'Diagnóstico de necessidades locais e execução de um projeto de melhoria.', NULL),
+    (17, 'Prevenção ao Crime', 'Atividades Missionárias e Comunitárias (AM)', 'Noções de segurança pessoal, prevenção e apoio à comunidade.', NULL),
+    (18, 'Carpintaria', 'Atividades Profissionais (AP)', 'Uso de ferramentas manuais, tipos de madeira e execução de peças simples.', '/insignias/carpintaria.webp'),
+    (19, 'Comunicações', 'Atividades Profissionais (AP)', 'Meios de comunicação, transmissão de mensagens e códigos usados no clube.', '/insignias/comunicacoes.webp'),
+    (20, 'Computadores', 'Atividades Profissionais (AP)', 'Componentes, uso responsável e noções de manutenção de computadores.', '/insignias/computadores.webp'),
+    (21, 'Radioamadorismo', 'Atividades Profissionais (AP)', 'Operação de rádio de faixa cidadã, etiqueta de comunicação e alcance.', '/insignias/radioamadorismo.webp'),
+    (22, 'Acampamento', 'Atividades Recreativas (AR)', 'Montagem de barracas, escolha do terreno e organização da vida no campo.', '/insignias/acampamento.webp'),
+    (23, 'Arte de Acampar', 'Atividades Recreativas (AR)', 'Técnicas de campo, uso de cordas, fogueiras e equipamentos de acampamento.', '/insignias/arte-de-acampar.webp'),
+    (24, 'Segurança no Acampamento', 'Atividades Recreativas (AR)', 'Prevenção de acidentes, cuidados com fogo e procedimentos de emergência no campo.', '/insignias/seguranca-no-acampamento.webp'),
+    (25, 'Canoagem', 'Atividades Recreativas (AR)', 'Manejo da canoa, remadas básicas e segurança na água.', '/insignias/canoagem.webp'),
+    (26, 'Ciclismo', 'Atividades Recreativas (AR)', 'Manutenção da bicicleta, regras de trânsito e condução segura.', '/insignias/ciclismo.webp'),
+    (27, 'Espeleologia', 'Atividades Recreativas (AR)', 'Formação de cavernas, equipamentos e segurança na exploração subterrânea.', '/insignias/espeleologia.webp'),
+    (28, 'Xadrez', 'Atividades Recreativas (AR)', 'Movimentos das peças, aberturas básicas e conduta esportiva no jogo.', NULL),
+    (29, 'Química', 'Ciência e Saúde (CS)', 'Estados da matéria, reações simples e segurança na manipulação de substâncias.', '/insignias/quimica.webp'),
+    (30, 'Reanimação Cardiopulmonar', 'Ciência e Saúde (CS)', 'Reconhecimento da parada cardiorrespiratória e execução das manobras de RCP.', '/insignias/reanimacao-cardiopulmonar.webp'),
+    (31, 'Sistema Cardiopulmonar', 'Ciência e Saúde (CS)', 'Anatomia e funcionamento do coração e dos pulmões e hábitos que os preservam.', NULL),
+    (32, 'Consciência sobre o Câncer', 'Ciência e Saúde (CS)', 'Fatores de risco, prevenção e importância do diagnóstico precoce.', NULL),
+    (33, 'Citologia', 'Ciência e Saúde (CS)', 'Estrutura da célula, suas organelas e o uso do microscópio.', '/insignias/citologia.webp'),
+    (34, 'Recifes de Coral', 'Estudo da Natureza (EN)', 'Formação dos recifes, espécies associadas e ameaças à sua conservação.', NULL),
+    (35, 'Plantas Carnívoras', 'Estudo da Natureza (EN)', 'Espécies, mecanismos de captura e cultivo de plantas carnívoras.', '/insignias/plantas-carnivoras.webp'),
+    (36, 'Crustáceos', 'Estudo da Natureza (EN)', 'Características, ciclo de vida e importância ecológica dos crustáceos.', '/insignias/crustaceos.webp'),
+    (37, 'Cetáceos', 'Estudo da Natureza (EN)', 'Baleias e golfinhos: comportamento, migração e conservação.', '/insignias/cetaceos.webp'),
+    (38, 'Gatos', 'Estudo da Natureza (EN)', 'Raças, comportamento e cuidados básicos com gatos domésticos.', '/insignias/gatos.webp'),
+    (39, 'Cigarras', 'Estudo da Natureza (EN)', 'Ciclo de vida, canto e papel das cigarras no ambiente.', '/insignias/cigarras.webp'),
+    (40, 'Mudança Climática', 'Estudo da Natureza (EN)', 'Causas e efeitos da mudança do clima e atitudes de redução de impacto.', NULL),
+    (41, 'Cristais', 'Estudo da Natureza (EN)', 'Formação, sistemas cristalinos e identificação de cristais comuns.', NULL),
+    (42, 'Arte Culinária', 'Habilidades Domésticas (HD)', 'Higiene, medidas, métodos de cocção e preparo de refeições simples.', '/insignias/arte-culinaria.webp'),
+    (43, 'Segurança na Cozinha', 'Habilidades Domésticas (HD)', 'Prevenção de queimaduras e cortes e manuseio seguro de alimentos.', NULL),
+    (44, 'Preparo de Alimentos Culturais', 'Habilidades Domésticas (HD)', 'Pratos típicos de diferentes culturas e o contexto em que surgiram.', NULL),
+    (45, 'Cuidado de Crianças', 'Habilidades Domésticas (HD)', 'Rotina, segurança e cuidados básicos no atendimento a crianças pequenas.', '/insignias/cuidado-de-criancas.webp'),
+    (46, 'Herança Cultural', 'Especialidades Regionais (ER)', 'Origens, costumes e manifestações culturais da própria região.', '/insignias/heranca-cultural.webp'),
+    (47, 'Diversidade Cultural', 'Especialidades Regionais (ER)', 'Convivência e respeito entre povos e culturas diferentes.', '/insignias/diversidade-cultural.webp');
+
+-- Instalações antigas ainda guardam o link da wiki.pathfindersonline.org, que
+-- passou a bloquear as imagens. Troca só as que continuam com esse link (não
+-- mexe em insígnia enviada pelo clube): as que têm cópia em public/insignias do
+-- frontend passam a usá-la, as outras ficam nulas e a tela mostra um traço.
+UPDATE Especialidade SET imagem = CASE idEspecialidade
+        WHEN 1 THEN '/insignias/ceramica.webp'
+        WHEN 2 THEN '/insignias/croche.webp'
+        WHEN 3 THEN '/insignias/decoracao-de-bolos.webp'
+        WHEN 4 THEN '/insignias/confeccao-de-velas.webp'
+        WHEN 5 THEN '/insignias/esmaltado-em-cobre.webp'
+        WHEN 6 THEN '/insignias/ponto-cruz-contado.webp'
+        WHEN 7 THEN '/insignias/fuxico.webp'
+        WHEN 8 THEN '/insignias/agricultura.webp'
+        WHEN 9 THEN '/insignias/apicultura.webp'
+        WHEN 10 THEN '/insignias/criacao-de-gado.webp'
+        WHEN 11 THEN '/insignias/cactos.webp'
+        WHEN 12 THEN '/insignias/arte-de-contar-historias-cristas.webp'
+        WHEN 13 THEN '/insignias/cidadania-crista.webp'
+        WHEN 14 THEN '/insignias/adoracao-crista.webp'
+        WHEN 18 THEN '/insignias/carpintaria.webp'
+        WHEN 19 THEN '/insignias/comunicacoes.webp'
+        WHEN 20 THEN '/insignias/computadores.webp'
+        WHEN 21 THEN '/insignias/radioamadorismo.webp'
+        WHEN 22 THEN '/insignias/acampamento.webp'
+        WHEN 23 THEN '/insignias/arte-de-acampar.webp'
+        WHEN 24 THEN '/insignias/seguranca-no-acampamento.webp'
+        WHEN 25 THEN '/insignias/canoagem.webp'
+        WHEN 26 THEN '/insignias/ciclismo.webp'
+        WHEN 27 THEN '/insignias/espeleologia.webp'
+        WHEN 29 THEN '/insignias/quimica.webp'
+        WHEN 30 THEN '/insignias/reanimacao-cardiopulmonar.webp'
+        WHEN 33 THEN '/insignias/citologia.webp'
+        WHEN 35 THEN '/insignias/plantas-carnivoras.webp'
+        WHEN 36 THEN '/insignias/crustaceos.webp'
+        WHEN 37 THEN '/insignias/cetaceos.webp'
+        WHEN 38 THEN '/insignias/gatos.webp'
+        WHEN 39 THEN '/insignias/cigarras.webp'
+        WHEN 42 THEN '/insignias/arte-culinaria.webp'
+        WHEN 45 THEN '/insignias/cuidado-de-criancas.webp'
+        WHEN 46 THEN '/insignias/heranca-cultural.webp'
+        WHEN 47 THEN '/insignias/diversidade-cultural.webp'
+        ELSE NULL
+    END
+WHERE imagem LIKE 'https://wiki.pathfindersonline.org/%';
+
 
 -- Disciplina
 INSERT IGNORE INTO Disciplina (Classe_idClasse, Especialidade_idEspecialidade) VALUES
