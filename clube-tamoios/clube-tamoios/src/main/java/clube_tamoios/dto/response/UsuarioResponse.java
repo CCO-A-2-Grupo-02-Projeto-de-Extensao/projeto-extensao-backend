@@ -5,6 +5,7 @@ public class UsuarioResponse {
     private Integer idUsuario;
     private String email;
     private Boolean ativo;
+    private Integer idPessoa;
     private String nomePessoa;
     private String cpfPessoa;
     private String nomeCargo;
@@ -19,6 +20,9 @@ public class UsuarioResponse {
 
     public Boolean getAtivo() { return ativo; }
     public void setAtivo(Boolean ativo) { this.ativo = ativo; }
+
+    public Integer getIdPessoa() { return idPessoa; }
+    public void setIdPessoa(Integer idPessoa) { this.idPessoa = idPessoa; }
 
     public String getNomePessoa() { return nomePessoa; }
     public void setNomePessoa(String nomePessoa) { this.nomePessoa = nomePessoa; }

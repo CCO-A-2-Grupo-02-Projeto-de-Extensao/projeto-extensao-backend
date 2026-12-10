@@ -52,6 +52,12 @@ public class UsuarioService {
         Pessoa pessoa = pessoaRepository.findById(request.getIdPessoa())
                 .orElseThrow(() -> new EntidadeNaoEncontradaException("Pessoa não encontrada com id: " + request.getIdPessoa()));
 
+        // Cada pessoa tem um login só. Sem isso, quem não tem CPF (o Diretor
+        // criado na instalação, por exemplo) podia ganhar um segundo acesso.
+        if (usuarioRepository.existsByPessoaIdPessoa(request.getIdPessoa())) {
+            throw new RegraDeNegocioException(pessoa.getNome() + " já tem um login no Arandu. Cada pessoa tem um acesso só.");
+        }
+
         Cargo cargo = cargoRepository.findById(request.getIdCargo())
                 .orElseThrow(() -> new EntidadeNaoEncontradaException("Cargo não encontrado com id: " + request.getIdCargo()));
 

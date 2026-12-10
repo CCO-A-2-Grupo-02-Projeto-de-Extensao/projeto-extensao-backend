@@ -7,6 +7,7 @@ import clube_tamoios.entity.Documento;
 import clube_tamoios.mapper.DocumentoMapper;
 import clube_tamoios.producer.AvisoProducer;
 import clube_tamoios.service.ArquivoDocumento;
+import clube_tamoios.service.AvisoEventoService;
 import clube_tamoios.service.ArquivoUpload;
 import clube_tamoios.service.DocumentoService;
 import clube_tamoios.service.UsuarioService;
@@ -154,7 +155,8 @@ public class DocumentoController {
                 documento.getId(),
                 tipoDocumento,
                 documento.getNomeOriginal(),
-                LocalDateTime.now(),
+                // Hora de Brasília também na AWS, onde o container roda em UTC.
+                LocalDateTime.now(AvisoEventoService.FUSO),
                 listaDiretoria,
                 tipoOperacao,
                 mensagemResponsavel,

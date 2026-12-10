@@ -101,6 +101,25 @@ class UsuarioServiceTest {
     }
 
     @Test
+    @DisplayName("Deve recusar um segundo login para a mesma pessoa")
+    void deveLancarExcecaoCadastroPessoaQueJaTemLogin() {
+        UsuarioCadastroRequest request = new UsuarioCadastroRequest();
+        request.setEmail("outro@clube.com");
+        request.setIdPessoa(1);
+        request.setIdCargo(1);
+        Pessoa pessoa = new Pessoa();
+        pessoa.setNome("Diretor Teste");
+
+        when(usuarioRepository.existsByEmail(request.getEmail())).thenReturn(false);
+        when(pessoaRepository.findById(1)).thenReturn(Optional.of(pessoa));
+        when(usuarioRepository.existsByPessoaIdPessoa(1)).thenReturn(true);
+
+        RegraDeNegocioException erro = assertThrows(RegraDeNegocioException.class, () -> service.cadastrar(request));
+        assertTrue(erro.getMessage().contains("Diretor Teste"));
+        verify(usuarioRepository, never()).save(any());
+    }
+
+    @Test
     @DisplayName("Deve lançar exceção ao cadastrar com Pessoa inexistente")
     void deveLancarExcecaoCadastroPessoaInexistente() {
         UsuarioCadastroRequest request = new UsuarioCadastroRequest();

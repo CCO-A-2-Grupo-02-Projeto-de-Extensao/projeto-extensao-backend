@@ -14,7 +14,10 @@ public class UsuarioMapper {
         response.setEmail(usuario.getEmail());
         response.setAtivo(usuario.getAtivo());
 
+        // O front esconde do "Novo usuário" quem já tem login pelo idPessoa
+        // (o CPF é opcional e não serve para isso).
         if (usuario.getPessoa() != null) {
+            response.setIdPessoa(usuario.getPessoa().getIdPessoa());
             response.setNomePessoa(usuario.getPessoa().getNome());
             response.setCpfPessoa(usuario.getPessoa().getCpf());
         }

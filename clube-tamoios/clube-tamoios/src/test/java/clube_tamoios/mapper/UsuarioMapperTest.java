@@ -16,6 +16,7 @@ class UsuarioMapperTest {
     @DisplayName("Deve converter Usuario para UsuarioResponse")
     void deveConverterUsuarioParaResponse() {
         Pessoa pessoa = new Pessoa();
+        pessoa.setIdPessoa(7);
         pessoa.setNome("João Silva");
         pessoa.setCpf("123.456.789-00");
 
@@ -34,6 +35,7 @@ class UsuarioMapperTest {
         assertEquals(1, response.getIdUsuario());
         assertEquals("joao@clube.com", response.getEmail());
         assertTrue(response.getAtivo());
+        assertEquals(7, response.getIdPessoa());
         assertEquals("João Silva", response.getNomePessoa());
         assertEquals("123.456.789-00", response.getCpfPessoa());
         assertEquals("Diretor Clube", response.getNomeCargo());
